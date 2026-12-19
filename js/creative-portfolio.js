@@ -6,28 +6,31 @@
     const previousButton = slideshow.querySelector("[data-slide-previous]");
     const nextButton = slideshow.querySelector("[data-slide-next]");
     const counter = slideshow.querySelector("[data-slide-count]");
+    const cover = {
+      src: imageSlots[0]?.src,
+      alt: imageSlots[0]?.alt || "Creative work cover",
+    };
     let slides = [];
-    let activeIndex = 0;
+    let activeIndex = -1;
     let activeSlot = 0;
     let timer = null;
     let touchStartX = null;
     let requestId = 0;
     let pointerInside = false;
 
-    const showSlide = (index) => {
-      if (!slides.length || !imageSlots.length) return;
-      const nextIndex = (index + slides.length) % slides.length;
+    const showImage = (imageData, onActivate) => {
+      if (!imageData || !imageSlots.length) return;
       const nextSlot = slides.length === 1 ? activeSlot : 1 - activeSlot;
       const image = imageSlots[nextSlot];
-      const slide = slides[nextIndex];
       const currentRequest = ++requestId;
       const activate = () => {
         if (currentRequest !== requestId) return;
         const previous = imageSlots[activeSlot];
-        image.src = slide.src;
-        image.alt = slide.alt;
+        image.src = imageData.src;
+        image.alt = imageData.alt;
         image.setAttribute("aria-hidden", "false");
         requestAnimationFrame(() => {
+          if (currentRequest !== requestId) return;
           image.classList.add("is-active");
           if (previous !== image) {
             previous.classList.remove("is-active");
@@ -35,31 +38,47 @@
           }
         });
         activeSlot = nextSlot;
-        activeIndex = nextIndex;
-        if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+        onActivate?.();
       };
 
-      if (image.src === slide.src && image.complete) {
+      if (image.src === imageData.src && image.complete) {
         activate();
         return;
       }
       const preload = new Image();
       preload.onload = activate;
       preload.onerror = activate;
-      preload.src = slide.src;
+      preload.src = imageData.src;
+    };
+
+    const showSlide = (index, onActivate) => {
+      if (!slides.length) return;
+      const nextIndex = (index + slides.length) % slides.length;
+      showImage(slides[nextIndex], onActivate);
+      activeIndex = nextIndex;
+      if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+    };
+
+    const showCover = () => {
+      activeIndex = -1;
+      showImage(cover);
     };
 
     const stopSlideshow = () => {
       window.clearInterval(timer);
       timer = null;
       pointerInside = false;
-      showSlide(0);
+      showCover();
     };
 
     const startSlideshow = () => {
       pointerInside = true;
-      if (!finePointer || timer || slides.length < 2) return;
-      timer = window.setInterval(() => showSlide(activeIndex + 1), 1350);
+      if (!finePointer || timer || !slides.length) return;
+      showSlide(0, () => {
+        if (pointerInside && slides.length > 1) {
+          timer = window.setInterval(() => showSlide(activeIndex + 1), 1350);
+        }
+      });
     };
 
     previousButton?.addEventListener("click", () => showSlide(activeIndex - 1));
@@ -96,12 +115,6 @@
           alt: link.querySelector("img")?.alt || "Creative work",
         }));
         if (counter) counter.textContent = slides.length ? `1 / ${slides.length}` : "0 / 0";
-        if (slides.length && imageSlots[0]) {
-          imageSlots[0].alt = slides[0].alt;
-          imageSlots[0].setAttribute("aria-hidden", "false");
-          imageSlots[0].classList.add("is-active");
-          imageSlots[1]?.setAttribute("aria-hidden", "true");
-        }
         if (pointerInside) startSlideshow();
       })
       .catch((error) => console.error("Unable to load Creative slideshow", error));

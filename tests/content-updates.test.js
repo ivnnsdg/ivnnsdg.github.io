@@ -83,14 +83,23 @@ test("Blender animation gallery uses current videos and credits the tutorial cre
   }
 });
 
-test("Blender cover stays separate from the modeling gallery", () => {
+test("Creative collection covers stay separate from gallery images", () => {
   const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-  assert.match(read("blender.html"), /data-lightbox-group="blender-modeling" href="assets\/images\/creative\/blender\/17909941443034331\.webp"/);
-  assert.doesNotMatch(read("blender.html"), /data-lightbox-group="blender-modeling" href="assets\/images\/covers\/blender\/cover\.webp"/);
+  const collections = [
+    ["blender.html", "blender-modeling", "assets/images/creative/blender/17909941443034331.webp", "assets/images/covers/blender/cover.webp"],
+    ["art-school.html", "art-school", "assets/images/creative/art-school/17874420897003034.jpg", "assets/images/covers/art-school/cover.jpg"],
+    ["independent-art.html", "independent-art", "assets/images/creative/independent/2022-2023/17981327582602010.jpg", "assets/images/covers/independent-art/cover.jpg"]
+  ];
+  for (const [page, group, galleryImage, coverImage] of collections) {
+    const html = read(page);
+    assert.ok(html.includes(`data-lightbox-group="${group}"`), page);
+    assert.ok(html.includes(`href="${galleryImage}"`), page);
+    assert.ok(!html.includes(`href="${coverImage}"`), page);
+    assert.ok(fs.existsSync(path.join(root, galleryImage)), galleryImage);
+    assert.ok(fs.existsSync(path.join(root, coverImage)), coverImage);
+  }
   assert.match(read("creative.html"), /data-slide-image src="assets\/images\/covers\/blender\/cover\.webp"/);
   assert.match(read("portfolio.html"), /src="assets\/images\/covers\/blender\/cover\.webp"/);
-  assert.ok(fs.existsSync(path.join(root, "assets", "images", "creative", "blender", "17909941443034331.webp")));
-  assert.ok(fs.existsSync(path.join(root, "assets", "images", "covers", "blender", "cover.webp")));
 });
 
 test("Portfolio catalog sections and Home highlights", () => {

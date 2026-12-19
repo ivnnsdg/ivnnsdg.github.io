@@ -6,6 +6,7 @@
     const previousButton = slideshow.querySelector("[data-slide-previous]");
     const nextButton = slideshow.querySelector("[data-slide-next]");
     const counter = slideshow.querySelector("[data-slide-count]");
+    const controls = slideshow.querySelector(".creative-slide-controls");
     const cover = {
       src: imageSlots[0]?.src,
       alt: imageSlots[0]?.alt || "Creative work cover",
@@ -17,6 +18,13 @@
     let touchStartX = null;
     let requestId = 0;
     let pointerInside = false;
+
+    const controlsAreActive = () => Boolean(
+      controls && (
+        controls.matches(":hover")
+        || (controls.contains(document.activeElement) && document.activeElement.matches(":focus-visible"))
+      )
+    );
 
     const showImage = (imageData, onActivate) => {
       if (!imageData || !imageSlots.length) return;
@@ -64,9 +72,18 @@
       showImage(cover);
     };
 
-    const stopSlideshow = () => {
+    const pauseSlideshow = () => {
       window.clearInterval(timer);
       timer = null;
+    };
+
+    const continueSlideshow = () => {
+      if (!finePointer || !pointerInside || controlsAreActive() || timer || slides.length < 2) return;
+      timer = window.setInterval(() => showSlide(activeIndex + 1), 1350);
+    };
+
+    const stopSlideshow = () => {
+      pauseSlideshow();
       pointerInside = false;
       showCover();
     };
@@ -75,9 +92,7 @@
       pointerInside = true;
       if (!finePointer || timer || !slides.length) return;
       showSlide(0, () => {
-        if (pointerInside && slides.length > 1) {
-          timer = window.setInterval(() => showSlide(activeIndex + 1), 1350);
-        }
+        continueSlideshow();
       });
     };
 
@@ -86,10 +101,19 @@
     if (finePointer) {
       slideshow.addEventListener("pointerenter", startSlideshow);
       slideshow.addEventListener("pointerleave", stopSlideshow);
+      controls?.addEventListener("pointerenter", pauseSlideshow);
+      controls?.addEventListener("pointerleave", continueSlideshow);
     }
-    slideshow.addEventListener("focusin", startSlideshow);
+    slideshow.addEventListener("focusin", (event) => {
+      if (controls?.contains(event.target)) {
+        pauseSlideshow();
+        return;
+      }
+      startSlideshow();
+    });
     slideshow.addEventListener("focusout", (event) => {
       if (finePointer && !slideshow.contains(event.relatedTarget)) stopSlideshow();
+      else if (!controls?.contains(event.relatedTarget)) continueSlideshow();
     });
     slideshow.addEventListener("touchstart", (event) => {
       touchStartX = event.changedTouches[0]?.clientX ?? null;

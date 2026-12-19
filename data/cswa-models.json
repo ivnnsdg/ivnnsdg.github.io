@@ -1,0 +1,127 @@
+[
+  {
+    "id": "PP4.27",
+    "problemNumber": "PP4.27",
+    "title": "Curved Handle & Mounting Bracket",
+    "difficulty": "Hard — Level 4",
+    "software": "SOLIDWORKS 2027",
+    "certificationPractice": "CSWA",
+    "modelingFeatures": "2 Boss-Extrudes, 2 Cut-Extrudes",
+    "images": [
+      {
+        "src": "assets/images/cswa/models/PP4.27/isometric.png",
+        "caption": "Isometric View — completed 3D model and Feature Tree"
+      },
+      {
+        "src": "assets/images/cswa/models/PP4.27/sketch-1.png",
+        "caption": "Sketch 1 — Curved Handle — initial handle geometry and dimensional construction"
+      },
+      {
+        "src": "assets/images/cswa/models/PP4.27/sketch-2.png",
+        "caption": "Sketch 2 — Mounting Bracket — connected bracket geometry"
+      }
+    ],
+    "referenceVolume": 185177.00,
+    "modeledVolume": 185191.48,
+    "volumeUnit": "mm³",
+    "whatILearned": "This was the first practice problem that presented a significant challenge for me and required much more time than I initially expected.\n\nAlthough the final model contains only four features, the main difficulty was understanding and reconstructing the curved geometry from the engineering drawing. Some dimensions required additional geometric calculations, while others were not immediately obvious from the drawing.\n\nI began by constructing the curved handle using reference lines, angles, arcs, and geometric relationships. Connecting the handle to the mounting bracket was particularly challenging because I needed to establish tangency and maintain the intended geometry.\n\nDuring this exercise, I gained practical experience with Tangent and Coincident relations, as well as Convert Entities, Offset Entities, Trim Entities, and construction geometry.\n\nI also encountered an important weakness in my modeling approach: under-defined sketches. At the time, I did not fully understand how unconstrained geometry could move or change unexpectedly when editing other dimensions and features.\n\nThis exercise helped me recognize the importance of fully defining sketches and establishing clear design intent rather than focusing only on achieving the correct final shape.\n\nDespite these challenges, my final model achieved a volume error of just 0.0078% compared with the reference value.",
+    "learningEmphasis": [
+      "Tangent and Coincident relations",
+      "Convert Entities, Offset Entities, Trim Entities, and construction geometry",
+      "under-defined sketches",
+      "0.0078%"
+    ],
+    "skillsPracticed": [
+      "Engineering Drawing Interpretation",
+      "Geometric Relations: Tangent & Coincident",
+      "Construction Geometry",
+      "Convert Entities",
+      "Offset Entities",
+      "Trim Entities",
+      "Mid-Plane Extrusion",
+      "Parametric Sketch Constraints",
+      "Volume Verification"
+    ]
+  },
+  {
+    "id": "practice-model-02",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  },
+  {
+    "id": "practice-model-03",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  },
+  {
+    "id": "practice-model-04",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  },
+  {
+    "id": "practice-model-05",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  },
+  {
+    "id": "practice-model-06",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  },
+  {
+    "id": "practice-model-07",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  },
+  {
+    "id": "practice-model-08",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  },
+  {
+    "id": "practice-model-09",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  },
+  {
+    "id": "practice-model-10",
+    "problemNumber": "",
+    "images": [],
+    "referenceVolume": null,
+    "modeledVolume": null,
+    "volumeUnit": "mm³",
+    "whatILearned": ""
+  }
+]

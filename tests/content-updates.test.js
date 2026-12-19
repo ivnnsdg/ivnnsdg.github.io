@@ -3,6 +3,7 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const C = require("../js/content-updates.js");
+const CSWA = require("../js/cswa-portfolio.js");
 
 const item = { id: "x", projectId: "p", status: "published", publishedAt: "2026-10-24T14:00:00-04:00" };
 const list = [item, { id: "y", projectId: "q", status: "upcoming", publishedAt: "2026-10-24T14:00:00-04:00" }];
@@ -235,4 +236,58 @@ test("every registry entry has a real cover image and valid destination", () => 
     assert.ok(fs.existsSync(path.join(root, file)), i.url);
     if (hash) assert.ok(fs.readFileSync(path.join(root, file), "utf8").includes(`id="${hash}"`), i.url);
   }
+});
+
+test("CSWA volume error uses full precision and rejects invalid inputs", () => {
+  assert.equal(CSWA.calculateRelativeError(100, 105), 5);
+  assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(3, 4)), "33.3333%");
+  assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(185177, 185191.48)), "0.0078%");
+  assert.equal(CSWA.formatVolume(185177, "mm³"), "185,177.00 mm³");
+  assert.equal(CSWA.formatVolume(185191.48, "mm³"), "185,191.48 mm³");
+  assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(100, 100)), "0.0000%");
+  for (const invalid of [null, "", 0, -1, "bad", Infinity]) {
+    assert.equal(CSWA.calculateRelativeError(100, invalid), null);
+    assert.equal(CSWA.calculateRelativeError(invalid, 100), null);
+  }
+  assert.equal(CSWA.formatRelativeError(null), "—");
+});
+
+test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
+  const portfolio = fs.readFileSync(path.join(root, "portfolio.html"), "utf8");
+  const page = fs.readFileSync(path.join(root, "cswa.html"), "utf8");
+  const records = JSON.parse(fs.readFileSync(path.join(root, "data", "cswa-models.json"), "utf8"));
+  const requiredFields = ["id", "problemNumber", "images", "referenceVolume", "modeledVolume", "volumeUnit", "whatILearned"];
+
+  assert.equal(records.length, 10);
+  for (const record of records) {
+    for (const field of requiredFields) assert.ok(Object.hasOwn(record, field), `${record.id}: ${field}`);
+    assert.equal(record.volumeUnit, "mm³");
+    assert.equal(Array.isArray(record.images), true);
+  }
+  const pp427 = records.find((record) => record.id === "PP4.27");
+  assert.equal(CSWA.isModelReady(pp427), true);
+  assert.equal(pp427.images.length, 3);
+  assert.deepEqual(pp427.images.map((image) => image.src), [
+    "assets/images/cswa/models/PP4.27/isometric.png",
+    "assets/images/cswa/models/PP4.27/sketch-1.png",
+    "assets/images/cswa/models/PP4.27/sketch-2.png"
+  ]);
+  for (const image of pp427.images) assert.ok(fs.existsSync(path.join(root, image.src)), image.src);
+  assert.equal(pp427.referenceVolume, 185177);
+  assert.equal(pp427.modeledVolume, 185191.48);
+  assert.equal(pp427.skillsPracticed.length, 9);
+  assert.equal(records.filter(CSWA.isModelReady).length, 1);
+  assert.match(portfolio, /id="cad-prototyping"[\s\S]*?href="cswa\.html"/);
+  assert.match(portfolio, /In Preparation/);
+  assert.match(page, /data-cswa-gallery/);
+  assert.match(page, /Loading practice models/);
+  assert.match(page, /<h1 class="page-hero__title">SOLIDWORKS \| CSWA Practice Problems<\/h1>/);
+  assert.match(page, /This page documents selected practice problems from my ongoing preparation for the Certified SOLIDWORKS Associate \(CSWA\) examination\./);
+  assert.match(page, /Why Volume Verification Matters/);
+  assert.match(page, /SOLIDWORKS Help — Mass Properties/);
+  assert.match(page, /https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems/);
+  assert.doesNotMatch(page, /data-new-item|data-new-project|new-badge/);
+  assert.doesNotMatch(portfolio, /href="cswa\.html"[^>]*(?:data-new-item|data-new-project)/);
+  assert.equal((page.match(/https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems/g) || []).length, 1);
+  assert.equal(pp427.whatILearned, "This was the first practice problem that presented a significant challenge for me and required much more time than I initially expected.\n\nAlthough the final model contains only four features, the main difficulty was understanding and reconstructing the curved geometry from the engineering drawing. Some dimensions required additional geometric calculations, while others were not immediately obvious from the drawing.\n\nI began by constructing the curved handle using reference lines, angles, arcs, and geometric relationships. Connecting the handle to the mounting bracket was particularly challenging because I needed to establish tangency and maintain the intended geometry.\n\nDuring this exercise, I gained practical experience with Tangent and Coincident relations, as well as Convert Entities, Offset Entities, Trim Entities, and construction geometry.\n\nI also encountered an important weakness in my modeling approach: under-defined sketches. At the time, I did not fully understand how unconstrained geometry could move or change unexpectedly when editing other dimensions and features.\n\nThis exercise helped me recognize the importance of fully defining sketches and establishing clear design intent rather than focusing only on achieving the correct final shape.\n\nDespite these challenges, my final model achieved a volume error of just 0.0078% compared with the reference value.");
 });

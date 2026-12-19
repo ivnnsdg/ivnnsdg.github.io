@@ -83,6 +83,16 @@ test("Blender animation gallery uses current videos and credits the tutorial cre
   }
 });
 
+test("Blender cover stays separate from the modeling gallery", () => {
+  const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+  assert.match(read("blender.html"), /data-lightbox-group="blender-modeling" href="assets\/images\/creative\/blender\/17909941443034331\.webp"/);
+  assert.doesNotMatch(read("blender.html"), /data-lightbox-group="blender-modeling" href="assets\/images\/covers\/blender\/cover\.webp"/);
+  assert.match(read("creative.html"), /data-slide-image src="assets\/images\/covers\/blender\/cover\.webp"/);
+  assert.match(read("portfolio.html"), /src="assets\/images\/covers\/blender\/cover\.webp"/);
+  assert.ok(fs.existsSync(path.join(root, "assets", "images", "creative", "blender", "17909941443034331.webp")));
+  assert.ok(fs.existsSync(path.join(root, "assets", "images", "covers", "blender", "cover.webp")));
+});
+
 test("Portfolio catalog sections and Home highlights", () => {
   const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
   const work = read("portfolio.html");

@@ -18,9 +18,14 @@ test("project badge follows its items", () => {
   assert.equal(C.isProjectNew("p", new Date("2026-11-01T00:00:00Z"), list), false);
   assert.equal(C.isProjectNew("other", new Date("2026-10-25T00:00:00Z"), list), false);
 });
-test("registry holds the two published entries", () => {
+test("registry activates the Creative Work NEW badge for seven days", () => {
   assert.deepEqual(C.items.map((i) => i.id), ["recycling-build-video", "digital-art-gallery", "popsicle-stick-truss-bridge", "vehicle-suspension-modeling"]);
-  assert.equal(C.items.find((i) => i.id === "digital-art-gallery").publishedAt, null);
+  const gallery = C.items.find((i) => i.id === "digital-art-gallery");
+  assert.equal(gallery.publishedAt, "2026-12-19T13:12:44-05:00");
+  const publishedAt = new Date("2026-12-19T18:12:44Z");
+  assert.equal(C.isItemNew(gallery.id, publishedAt), true);
+  assert.ok(C.selectFeed(publishedAt).some((item) => item.id === gallery.id));
+  assert.equal(C.isNew(gallery, new Date(Date.parse(gallery.publishedAt) + C.NEW_WINDOW_MS)), false);
 });
 
 test("engineering reports are published on November 4 with seven-day NEW badges", () => {
@@ -35,8 +40,7 @@ test("engineering reports are published on November 4 with seven-day NEW badges"
   assert.deepEqual(C.selectFeed(now).map((i) => i.id), [
     "popsicle-stick-truss-bridge",
     "vehicle-suspension-modeling",
-    "recycling-build-video",
-    "digital-art-gallery"
+    "recycling-build-video"
   ]);
 });
 
@@ -63,6 +67,20 @@ test("pages: links, embed, and badge hooks", () => {
   assert.equal((page.match(/youtu\.be\/VwZgvXHe2K4/g) || []).length, 1);
   assert.equal((page.match(/Coming Soon/g) || []).length, 2);
   assert.doesNotMatch(page, /case-section|Follow the complete|Ender-3|Case study/);
+});
+
+test("Blender animation gallery uses current videos and credits the tutorial creator", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "blender.html"), "utf8");
+  const animation = html.match(/<section class="creative-detail-section" id="animation"[\s\S]*?<\/section>/)[0];
+  const firstItem = animation.match(/<article class="creative-video-item">[\s\S]*?<\/article>/)[0];
+  assert.match(firstItem, /Orbital%20Core\.mp4/);
+  assert.match(animation, /City%20Pulse%20\(2\)\.mp4/);
+  assert.doesNotMatch(animation, /City%20Pulse\.mp4/);
+  assert.match(animation, /Blender animation studies based on tutorials by <a href="https:\/\/www\.youtube\.com\/@TheDucky3D"[^>]*>Ducky 3D<\/a>\. Modeling, animation, and rendering completed by me\./);
+  assert.match(animation, /<video[^>]+autoplay muted loop playsinline/);
+  for (const asset of ["Orbital Core.mp4", "City Pulse (2).mp4"]) {
+    assert.ok(fs.existsSync(path.join(root, "assets", "videos", "creative", "blender", "animations", asset)), asset);
+  }
 });
 
 test("Portfolio catalog sections and Home highlights", () => {
@@ -184,9 +202,9 @@ test("feed: undated legacy entry shows last and never NEW", () => {
   assert.deepEqual(ids(l), ["a", "old"]);
   assert.equal(C.isItemNew("old", new Date(T0), l), false);
 });
-test("real feed: recycling first with NEW, art second, both unique", () => {
+test("real feed: future Creative Work publication stays hidden", () => {
   const feed = C.selectFeed(new Date("2026-10-25T00:00:00Z"));
-  assert.deepEqual(feed.map((i) => i.id), ["recycling-build-video", "digital-art-gallery"]);
+  assert.deepEqual(feed.map((i) => i.id), ["recycling-build-video"]);
   assert.equal(C.isItemNew("recycling-build-video", new Date("2026-10-25T00:00:00Z")), true);
   assert.equal(C.isItemNew("recycling-build-video", new Date("2026-11-01T00:00:00Z")), false);
   assert.equal(C.isItemNew("digital-art-gallery", new Date("2026-10-25T00:00:00Z")), false);

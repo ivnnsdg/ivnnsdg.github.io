@@ -51,7 +51,6 @@
       updatedAt: null
     },
     {
-      // Original publication date is unknown, so none is recorded.
       id: "digital-art-gallery",
       projectId: "digital-art",
       title: "Digital Art & Illustrations",
@@ -63,7 +62,7 @@
       url: "portfolio.html#digital-art",
       updateType: "gallery",
       status: "published",
-      publishedAt: null,
+      publishedAt: "2026-12-19T13:12:44-05:00",
       updatedAt: null
     },
     {

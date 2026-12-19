@@ -48,6 +48,8 @@
 .creative-category-tabs a { padding: 0 0 11px; border-bottom: 2px solid transparent; color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; }
 .creative-category-tabs a:hover, .creative-category-tabs a:focus-visible { border-bottom-color: var(--ochre); }
 .creative-detail-section { padding-block: 30px 40px; border-top: 1px solid var(--line); scroll-margin-top: 26px; }
+.creative-attribution { margin: -12px 0 20px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.creative-attribution a { color: var(--navy); text-decoration-color: var(--ochre); text-underline-offset: 3px; }
 .creative-video-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 850px) {
   .creative-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -5,7 +5,9 @@
 
   if (typeof document !== "undefined") {
     const gallery = document.querySelector("[data-cswa-gallery]");
-    if (gallery) api.loadGallery(gallery);
+    if (gallery) api.loadGalleryOverview(gallery);
+    const detail = document.querySelector("[data-cswa-model-detail]");
+    if (detail) api.loadModelDetail(detail);
   }
 })(typeof self !== "undefined" ? self : this, function () {
   const DATA_URL = "data/cswa-models.json";
@@ -60,6 +62,17 @@
     );
   }
 
+  function modelImages(model) {
+    const images = [...model.images];
+    if (typeof model.referenceDrawingPath === "string" && model.referenceDrawingPath.trim()) {
+      images.push({
+        src: model.referenceDrawingPath,
+        caption: `Reference Drawing — Practice Problem ${model.problemNumber.replace(/^PP/i, "")}`,
+      });
+    }
+    return images;
+  }
+
   function appendMetric(container, label, value, emphasized = false) {
     const metric = document.createElement("div");
     if (emphasized) metric.className = "is-emphasized";
@@ -71,25 +84,58 @@
     container.append(metric);
   }
 
-  function appendLearningText(container, text, highlights = []) {
-    const phrases = highlights.filter((phrase) => typeof phrase === "string" && phrase.length);
-    let remaining = text;
-    while (remaining) {
-      let match = null;
-      phrases.forEach((phrase) => {
-        const index = remaining.indexOf(phrase);
-        if (index >= 0 && (!match || index < match.index)) match = { phrase, index };
-      });
-      if (!match) {
-        container.append(document.createTextNode(remaining));
-        break;
+  function renderLearningContent(container, text) {
+    text.split(/\n\s*\n/).forEach((block) => {
+      const headingMatch = block.match(/^(#{1,3})\s+(.+)$/);
+      if (headingMatch) {
+        const heading = document.createElement(headingMatch[1].length === 1 ? "h3" : headingMatch[1].length === 2 ? "h4" : "h5");
+        heading.className = headingMatch[1].length === 3 ? "cswa-learning-subheading" : "cswa-learning-section-heading";
+        heading.textContent = headingMatch[2];
+        container.append(heading);
+        return;
       }
-      if (match.index > 0) container.append(document.createTextNode(remaining.slice(0, match.index)));
-      const strong = document.createElement("strong");
-      strong.textContent = match.phrase;
-      container.append(strong);
-      remaining = remaining.slice(match.index + match.phrase.length);
-    }
+
+      if (block === "---") {
+        container.append(document.createElement("hr"));
+        return;
+      }
+
+      const paragraph = document.createElement("p");
+      const parts = block.split(/(\*\*.+?\*\*)/g);
+      parts.forEach((part) => {
+        if (part.startsWith("**") && part.endsWith("**")) {
+          const strong = document.createElement("strong");
+          strong.textContent = part.slice(2, -2);
+          paragraph.append(strong);
+        } else {
+          paragraph.append(document.createTextNode(part));
+        }
+      });
+      container.append(paragraph);
+    });
+  }
+
+  function createLearningPanels(model) {
+    const wrapper = document.createElement("section");
+    wrapper.className = "cswa-learning-panels";
+    wrapper.setAttribute("aria-label", "Model workflow and engineering reflections");
+    const sections = model.whatILearned.split(/\n\s*---\s*\n/);
+
+    sections.forEach((sectionText) => {
+      const match = sectionText.match(/^#\s+(.+?)(?:\n\n|$)([\s\S]*)$/);
+      if (!match) return;
+      const details = document.createElement("details");
+      details.className = "cswa-learning";
+      const summary = document.createElement("summary");
+      summary.textContent = match[1];
+      const content = document.createElement("div");
+      content.className = "cswa-learning-content";
+      renderLearningContent(content, match[2].trim());
+      details.append(summary, content);
+      wrapper.append(details);
+    });
+
+    return wrapper;
   }
 
   function initializeLightbox() {
@@ -326,6 +372,7 @@
   }
 
   function createCarousel(model, openLightbox) {
+    const images = modelImages(model);
     const carousel = document.createElement("div");
     carousel.className = "cswa-model-carousel";
     carousel.tabIndex = 0;
@@ -340,6 +387,7 @@
     const image = document.createElement("img");
     image.loading = "lazy";
     image.decoding = "async";
+    image.style.maxWidth = "100%";
     const caption = document.createElement("p");
     caption.className = "cswa-image-caption";
     openButton.append(image);
@@ -370,8 +418,8 @@
 
     const showImage = (index) => {
       const currentRequest = ++imageRequest;
-      activeIndex = (index + model.images.length) % model.images.length;
-      const nextImage = model.images[activeIndex];
+      activeIndex = (index + images.length) % images.length;
+      const nextImage = images[activeIndex];
       image.classList.add("is-switching");
       window.setTimeout(() => {
         if (currentRequest !== imageRequest) return;
@@ -381,7 +429,7 @@
         openButton.setAttribute("aria-label", `Open ${model.problemNumber}, ${nextImage.caption}`);
         image.classList.remove("is-switching");
       }, 90);
-      counter.textContent = `${activeIndex + 1} / ${model.images.length}`;
+      counter.textContent = `${activeIndex + 1} / ${images.length}`;
       thumbnails.querySelectorAll("button").forEach((button, index) => {
         const active = index === activeIndex;
         button.classList.toggle("is-active", active);
@@ -389,7 +437,7 @@
       });
     };
 
-    model.images.forEach((imageData, index) => {
+    images.forEach((imageData, index) => {
       const thumbnail = document.createElement("button");
       thumbnail.type = "button";
       thumbnail.className = "cswa-carousel-thumbnail";
@@ -399,6 +447,8 @@
       thumbnailImage.alt = "";
       thumbnailImage.loading = "lazy";
       thumbnailImage.decoding = "async";
+      thumbnailImage.width = 108;
+      thumbnailImage.height = 68;
       thumbnail.append(thumbnailImage);
       thumbnail.addEventListener("click", () => showImage(index));
       thumbnails.append(thumbnail);
@@ -406,18 +456,18 @@
 
     previousButton.addEventListener("click", () => showImage(activeIndex - 1));
     nextButton.addEventListener("click", () => showImage(activeIndex + 1));
-    openButton.addEventListener("click", () => openLightbox(model.images, activeIndex));
+    openButton.addEventListener("click", () => openLightbox(images, activeIndex));
     carousel.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft" && model.images.length > 1) {
+      if (event.key === "ArrowLeft" && images.length > 1) {
         event.preventDefault();
         showImage(activeIndex - 1);
-      } else if (event.key === "ArrowRight" && model.images.length > 1) {
+      } else if (event.key === "ArrowRight" && images.length > 1) {
         event.preventDefault();
         showImage(activeIndex + 1);
       }
     });
 
-    const singleImage = model.images.length === 1;
+    const singleImage = images.length === 1;
     toolbar.hidden = singleImage;
     thumbnails.hidden = singleImage;
     showImage(0);
@@ -425,32 +475,28 @@
     return carousel;
   }
 
-  function createModelCard(model, openLightbox) {
+  function createModelCard(model, openLightbox, modelIndex = 0) {
     const article = document.createElement("article");
     article.className = "cswa-model-card";
 
     const header = document.createElement("header");
     header.className = "cswa-model-heading";
+    const headingGroup = document.createElement("div");
+    const problemNumber = document.createElement("p");
+    problemNumber.className = "cswa-model-number";
+    problemNumber.textContent = `${String(modelIndex + 1).padStart(2, "0")} / Practice Problem ${model.problemNumber.replace(/^PP/i, "")}`;
     const heading = document.createElement("h3");
-    heading.textContent = `Practice Problem ${model.problemNumber.replace(/^PP/i, "")} — ${model.title || ""}`.trim();
+    heading.textContent = model.title || `Practice Problem ${model.problemNumber}`;
     const difficulty = document.createElement("p");
     difficulty.className = "cswa-model-difficulty";
-    difficulty.textContent = `Difficulty: ${model.difficulty}`;
-    header.append(heading, difficulty);
+    difficulty.textContent = (model.difficulty || "").replace(" — ", " · ");
+    headingGroup.append(problemNumber, heading);
+    header.append(headingGroup, difficulty);
 
     const carousel = createCarousel(model, openLightbox);
+
     const information = document.createElement("section");
     information.className = "cswa-model-information";
-    const metadata = document.createElement("dl");
-    metadata.className = "cswa-model-metadata";
-    [
-      ["Difficulty", model.difficulty],
-      ["Software", model.software],
-      ["Certification Practice", model.certificationPractice],
-      ["Modeling Features", model.modelingFeatures],
-    ].forEach(([label, value]) => {
-      if (value) appendMetric(metadata, label, value);
-    });
     const volumeSection = document.createElement("div");
     volumeSection.className = "cswa-model-volume";
     const volumeHeading = document.createElement("h4");
@@ -460,7 +506,7 @@
     const reference = positiveNumber(model.referenceVolume);
     const modeled = positiveNumber(model.modeledVolume);
     appendMetric(metrics, "Reference Volume", formatVolume(model.referenceVolume, model.volumeUnit));
-    appendMetric(metrics, "My Model Volume", formatVolume(model.modeledVolume, model.volumeUnit));
+    appendMetric(metrics, "Modeled Volume", formatVolume(model.modeledVolume, model.volumeUnit));
     appendMetric(
       metrics,
       "Absolute Difference",
@@ -475,38 +521,85 @@
       true
     );
     volumeSection.append(volumeHeading, metrics);
-    information.append(metadata, volumeSection);
+    information.append(volumeSection);
 
-    let skills = null;
-    if (Array.isArray(model.skillsPracticed) && model.skillsPracticed.length) {
-      skills = document.createElement("section");
-      skills.className = "cswa-skills";
-      const skillsHeading = document.createElement("h4");
-      skillsHeading.textContent = "Skills Practiced";
-      const skillList = document.createElement("ul");
-      model.skillsPracticed.forEach((skill) => {
-        const item = document.createElement("li");
-        item.textContent = skill;
-        skillList.append(item);
-      });
-      skills.append(skillsHeading, skillList);
-    }
-
-    const learning = document.createElement("details");
-    learning.className = "cswa-learning";
-    const learningHeading = document.createElement("summary");
-    learningHeading.textContent = "What I Learned";
-    const learningContent = document.createElement("div");
-    learningContent.className = "cswa-learning-content";
-    const learningCopy = document.createElement("p");
-    appendLearningText(learningCopy, model.whatILearned, model.learningEmphasis);
-    learningContent.append(learningCopy);
-    learning.append(learningHeading, learningContent);
+    const learning = createLearningPanels(model);
 
     article.append(header, carousel, information);
-    if (skills) article.append(skills);
     article.append(learning);
     return article;
+  }
+
+  function createOverviewCard(model, modelIndex) {
+    const card = document.createElement("a");
+    card.className = "cswa-overview-card";
+    card.href = model.detailPageUrl;
+    card.setAttribute("aria-label", `View Practice Problem ${model.problemNumber}: ${model.title}`);
+
+    const media = document.createElement("div");
+    media.className = "cswa-overview-media";
+    const image = document.createElement("img");
+    image.src = model.images[0].src;
+    image.alt = `${model.problemNumber}: ${model.images[0].caption}`;
+    image.loading = "lazy";
+    image.decoding = "async";
+    media.append(image);
+
+    const copy = document.createElement("div");
+    copy.className = "cswa-overview-copy";
+    const kicker = document.createElement("p");
+    kicker.className = "card-kicker";
+    kicker.textContent = `Practice Model ${modelIndex + 1}`;
+    const heading = document.createElement("h3");
+    heading.textContent = model.title;
+    const description = document.createElement("p");
+    description.textContent = model.galleryDescription || "";
+    const action = document.createElement("span");
+    action.className = "cswa-overview-action";
+    action.textContent = "View Model";
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    action.append(arrow);
+    copy.append(kicker, heading, description, action);
+    card.append(media, copy);
+    return card;
+  }
+
+  function createMoreCard() {
+    const card = document.createElement("div");
+    card.className = "cswa-more-card";
+    const plus = document.createElement("span");
+    plus.className = "cswa-more-icon";
+    plus.setAttribute("aria-hidden", "true");
+    plus.textContent = "+";
+    const heading = document.createElement("h3");
+    heading.textContent = "More to Come";
+    const copy = document.createElement("p");
+    copy.textContent = "More models will be added as I continue working through CSWA practice problems.";
+    card.append(plus, heading, copy);
+    return card;
+  }
+
+  function renderGalleryOverview(container, models) {
+    const readyModels = models.filter((model) => isModelReady(model) && typeof model.detailPageUrl === "string" && model.detailPageUrl);
+    container.textContent = "";
+    container.dataset.modelCount = String(readyModels.length);
+    readyModels.forEach((model, index) => container.append(createOverviewCard(model, index)));
+    container.append(createMoreCard());
+  }
+
+  function renderModelDetail(container, model) {
+    container.textContent = "";
+    if (!model) {
+      const message = document.createElement("p");
+      message.className = "coming-note";
+      message.textContent = "This practice model is not available.";
+      container.append(message);
+      return;
+    }
+    const openLightbox = initializeLightbox();
+    container.append(createModelCard(model, openLightbox));
   }
 
   function renderGallery(container, models) {
@@ -531,7 +624,7 @@
 
     let openLightbox = () => {};
     if (typeof initializeLightbox === "function") openLightbox = initializeLightbox();
-    readyModels.forEach((model) => container.append(createModelCard(model, openLightbox)));
+    readyModels.forEach((model, index) => container.append(createModelCard(model, openLightbox, index)));
   }
 
   function imageAvailable(src) {
@@ -546,7 +639,8 @@
   async function modelsWithAvailableImages(models) {
     const checks = await Promise.all(models.filter(isModelReady).map(async (model) => {
       const images = await Promise.all(model.images.map((image) => imageAvailable(image.src)));
-      return images.every(Boolean) ? model : null;
+      const drawingAvailable = typeof model.referenceDrawingPath !== "string" || !model.referenceDrawingPath.trim() || await imageAvailable(model.referenceDrawingPath);
+      return images.every(Boolean) && drawingAvailable ? model : null;
     }));
     return checks.filter(Boolean);
   }
@@ -568,13 +662,54 @@
     }
   }
 
+  async function loadModels(dataUrl = DATA_URL) {
+    const response = await fetch(dataUrl);
+    if (!response.ok) throw new Error(`Unable to load ${dataUrl}`);
+    const models = await response.json();
+    if (!Array.isArray(models)) throw new TypeError("CSWA model data must be an array");
+    return modelsWithAvailableImages(models);
+  }
+
+  async function loadGalleryOverview(container, dataUrl = DATA_URL) {
+    try {
+      renderGalleryOverview(container, await loadModels(dataUrl));
+    } catch (error) {
+      container.textContent = "";
+      const message = document.createElement("p");
+      message.className = "cswa-data-error";
+      message.textContent = "The CSWA practice gallery could not be loaded. Please try again later.";
+      container.append(message);
+      console.error("Unable to load CSWA practice gallery", error);
+    }
+  }
+
+  async function loadModelDetail(container, dataUrl = DATA_URL) {
+    try {
+      const id = container.dataset.cswaModelDetail;
+      const models = await loadModels(dataUrl);
+      renderModelDetail(container, models.find((model) => model.id === id));
+    } catch (error) {
+      container.textContent = "";
+      const message = document.createElement("p");
+      message.className = "cswa-data-error";
+      message.textContent = "This CSWA practice model could not be loaded. Please try again later.";
+      container.append(message);
+      console.error("Unable to load CSWA practice model", error);
+    }
+  }
+
   return {
     calculateRelativeError,
     formatRelativeError,
     formatVolume,
     isModelReady,
+    modelImages,
     modelsWithAvailableImages,
     renderGallery,
     loadGallery,
+    renderGalleryOverview,
+    loadGalleryOverview,
+    renderModelDetail,
+    loadModelDetail,
   };
 });

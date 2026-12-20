@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SOLIDWORKS CSWA certification practice portfolio with independent 3D model reconstructions.">
   <title>SOLIDWORKS | CSWA Practice Problems</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
-  <script src="js/cswa-portfolio.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=202612192125">
+  <script src="js/main.js?v=202612192125" defer></script>
+  <script src="js/cswa-portfolio.js?v=202612192125" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,41 +29,16 @@
     <header class="page-hero reveal">
       <p class="eyebrow page-hero__eyebrow">CAD &amp; Prototyping <span aria-hidden="true">·</span> Certification Practice</p>
       <h1 class="page-hero__title">SOLIDWORKS | CSWA Practice Problems</h1>
-      <p class="page-hero__subtitle">This page documents selected practice problems from my ongoing preparation for the Certified SOLIDWORKS Associate (CSWA) examination.</p>
-      <p class="page-hero__meta"><strong>Status:</strong> In Preparation</p>
+      <p class="page-hero__subtitle">With a background in art, I've enjoyed designing and creating things since childhood. Over time, 3D modeling in Blender became one of my favorite hobbies, allowing me to bring my ideas to life. What I enjoy about SOLIDWORKS is that it brings that same creative process into engineering, where designs must not only look right but also meet technical requirements.</p>
+      <p class="page-hero__subtitle">After completing the Engineering Graphics course at Shippensburg University and gaining practical SOLIDWORKS experience through my work in campus Media Services, I've realized how much more there is to explore and learn. I'm now working toward the Certified SOLIDWORKS Associate (CSWA) certification to strengthen my modeling skills and develop a more solid foundation in engineering design.</p>
+      <p class="page-hero__subtitle">This page documents my ongoing preparation through selected practice models, highlighting the challenges I encountered, how I approached them, and what I learned along the way.</p>
     </header>
-
-    <section class="cswa-introduction" aria-labelledby="cswa-about-title">
-      <p class="eyebrow">Independent practice</p>
-      <h2 id="cswa-about-title">Selected drawing-to-model studies</h2>
-      <div class="cswa-introduction-copy">
-        <p>Rather than presenting every completed exercise, I have chosen problems that I found particularly interesting, challenging, or valuable to my development in parametric modeling.</p>
-        <p>Each study highlights my approach to reconstructing a 3D model from an engineering drawing, the difficulties I encountered, the accuracy of the resulting geometry, and the lessons I gained along the way.</p>
-        <p>As my skills develop, I may revisit these models to improve their feature structure, sketch constraints, and overall design intent.</p>
-      </div>
-    </section>
-
-    <section class="cswa-volume-explanation" aria-labelledby="cswa-volume-title">
-      <p class="eyebrow">Verification method</p>
-      <h2 id="cswa-volume-title">Why Volume Verification Matters</h2>
-      <div>
-        <p>Volume verification provides a quantitative way to evaluate how closely a reconstructed CAD model matches the expected geometry.</p>
-        <p>By comparing the volume calculated in SOLIDWORKS with the reference value provided in the practice problem, I can identify potential modeling inaccuracies that may not be immediately visible.</p>
-        <p>Differences may result from incorrectly interpreted dimensions, geometric constraints, fillets, cut features, or rounding and calculation precision.</p>
-        <p>Although matching volumes do not guarantee identical geometry, the comparison provides a useful additional check alongside dimensional and visual inspection.</p>
-        <a href="https://help.solidworks.com/2023/English/SolidWorks/sldworks/c_Mass_and_Section_Properties_Overview.htm" target="_blank" rel="noopener noreferrer">SOLIDWORKS Help — Mass Properties <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
 
     <section class="cswa-gallery-section" aria-labelledby="cswa-gallery-title">
       <div class="cswa-gallery-heading">
-        <div>
-          <p class="eyebrow">Practice models</p>
-          <h2 id="cswa-gallery-title">Drawing-to-Model Studies</h2>
-        </div>
-        <p>Selected models are presented with their screenshots, measurements, and lessons from the modeling process.</p>
+        <h2 class="section-heading" id="cswa-gallery-title">Practice Models</h2>
       </div>
-      <div class="cswa-model-grid" data-cswa-gallery aria-live="polite">
+      <div class="cswa-overview-grid" data-cswa-gallery aria-live="polite">
         <div class="cswa-models-placeholder">
           <p class="eyebrow">Practice portfolio</p>
           <h3>Loading practice models</h3>
@@ -73,11 +48,21 @@
       <noscript><p class="coming-note">Enable JavaScript to view the data-driven CSWA practice gallery.</p></noscript>
     </section>
 
+    <section class="cswa-volume-explanation" aria-labelledby="cswa-volume-title">
+      <h2 class="section-heading" id="cswa-volume-title">Why Volume Verification Matters</h2>
+      <div class="cswa-volume-explanation-copy">
+        <p>One of the most interesting problems I've encountered using SOLIDWORKS is that a model can look correct, fit the dimensions shown on the engineering drawing, and yet produce a volume that is slightly different from the expected result. This can be confusing at first. Even after checking individual sketch dimensions and constraints, small discrepancies may remain. This made me realize that visual similarity and dimensional accuracy are not always enough to confirm the geometric identity of two CAD models.</p>
+        <p>Some differences arise from modeling decisions that are easy to overlook: a misinterpreted radius or arc, a sketch relationship, a small fillet or chamfer, the completion of a cut or extrusion, and a missing, extra, suppressed, or unsuppressed feature. Two models may look almost identical but contain different amounts of material. Numerical representation can also make a difference. SOLIDWORKS calculates volume based on the solid geometry of the model, and the displayed value may reflect unit conversions, reporting precision, rounding, or mass property precision settings. These factors can cause displayed values to be different even if they do not represent an actual geometric discrepancy, so they should be distinguished from errors in the model itself.</p>
+        <p>For this reason, I use volume comparisons as an additional verification method rather than a definitive guarantee of correctness. The close agreement is encouraging, but it does not prove that all elements are geometrically identical; two different solid models could potentially have the same volume. Thus, to me, a discrepancy is a reason to examine the model more deeply and thoroughly, rather than automatically proving that the entire modeling approach is wrong.</p>
+        <a href="https://help.solidworks.com/2023/English/SolidWorks/sldworks/c_Mass_and_Section_Properties_Overview.htm" target="_blank" rel="noopener noreferrer">SOLIDWORKS Help — Mass Properties <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
     <aside class="cswa-attribution" aria-label="Exercise attribution">
-      <p><strong>Reference source:</strong> Original exercises and engineering drawings by SOLIDWORKS / Dassault Systèmes.</p>
-      <a href="https://www.solidworks.com/solution/education/practice-problems" target="_blank" rel="noopener noreferrer">View official practice problems <span aria-hidden="true">↗</span></a>
+      <p><strong>Reference source:</strong> Original SOLIDWORKS practice exercises and engineering drawings by Dassault Systèmes.</p>
+      <a class="button button-secondary" href="https://www.solidworks.com/solution/education/practice-problems" target="_blank" rel="noopener noreferrer">View Official Practice Problems <span aria-hidden="true">↗</span></a>
     </aside>
-    <a class="creative-detail-back" href="portfolio.html#cad-prototyping">← Back to CAD &amp; Prototyping</a>
+    <a class="creative-detail-back" href="portfolio.html#design-creative">← Back to Design and Creative Work</a>
   </main>
 
   <section class="portfolio-contact gradient-field" id="contact" aria-labelledby="contact-title">

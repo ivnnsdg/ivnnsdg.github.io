@@ -255,8 +255,9 @@ test("CSWA volume error uses full precision and rejects invalid inputs", () => {
 test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   const portfolio = fs.readFileSync(path.join(root, "portfolio.html"), "utf8");
   const page = fs.readFileSync(path.join(root, "cswa.html"), "utf8");
+  const detail = fs.readFileSync(path.join(root, "cswa-pp4-27.html"), "utf8");
   const records = JSON.parse(fs.readFileSync(path.join(root, "data", "cswa-models.json"), "utf8"));
-  const requiredFields = ["id", "problemNumber", "images", "referenceVolume", "modeledVolume", "volumeUnit", "whatILearned"];
+  const requiredFields = ["id", "problemNumber", "images", "referenceDrawingPath", "referenceVolume", "modeledVolume", "volumeUnit", "whatILearned"];
 
   assert.equal(records.length, 10);
   for (const record of records) {
@@ -267,6 +268,18 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   const pp427 = records.find((record) => record.id === "PP4.27");
   assert.equal(CSWA.isModelReady(pp427), true);
   assert.equal(pp427.images.length, 3);
+  assert.equal(pp427.referenceDrawingPath, null);
+  assert.deepEqual(CSWA.modelImages(pp427).map((image) => image.caption), [
+    "Isometric View — completed 3D model and Feature Tree",
+    "Sketch 1 — Curved Handle — initial handle geometry and dimensional construction",
+    "Sketch 2 — Mounting Bracket — connected bracket geometry"
+  ]);
+  const futureModel = {
+    ...pp427,
+    referenceDrawingPath: "assets/images/cswa/models/PP5.4/reference-drawing.webp"
+  };
+  assert.equal(CSWA.modelImages(futureModel).at(-1).src, futureModel.referenceDrawingPath);
+  assert.equal(CSWA.modelImages(futureModel).at(-1).caption, "Reference Drawing — Practice Problem 4.27");
   assert.deepEqual(pp427.images.map((image) => image.src), [
     "assets/images/cswa/models/PP4.27/isometric.png",
     "assets/images/cswa/models/PP4.27/sketch-1.png",
@@ -277,17 +290,45 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   assert.equal(pp427.modeledVolume, 185191.48);
   assert.equal(pp427.skillsPracticed.length, 9);
   assert.equal(records.filter(CSWA.isModelReady).length, 1);
+  assert.equal(pp427.detailPageUrl, "cswa-pp4-27.html");
+  assert.match(pp427.galleryDescription, /parametric reconstruction/i);
   assert.match(portfolio, /id="cad-prototyping"[\s\S]*?href="cswa\.html"/);
-  assert.match(portfolio, /In Preparation/);
+  assert.match(portfolio, /work-card is-wide is-cswa-preview" href="cswa\.html"/);
+  assert.match(portfolio, /Certification in Preparation/);
+  assert.match(portfolio, /assets\/images\/cswa\/models\/PP4\.27\/isometric\.png/);
+  assert.match(portfolio, /css\/style\.css\?v=\d+/);
+  assert.match(page, /css\/style\.css\?v=\d+/);
+  assert.match(page, /js\/cswa-portfolio\.js\?v=\d+" defer/);
   assert.match(page, /data-cswa-gallery/);
   assert.match(page, /Loading practice models/);
   assert.match(page, /<h1 class="page-hero__title">SOLIDWORKS \| CSWA Practice Problems<\/h1>/);
-  assert.match(page, /This page documents selected practice problems from my ongoing preparation for the Certified SOLIDWORKS Associate \(CSWA\) examination\./);
+  assert.match(page, /With a background in art, I've enjoyed designing and creating things since childhood/);
+  assert.match(page, /After completing the Engineering Graphics course at Shippensburg University and gaining practical SOLIDWORKS experience through my work in campus Media Services/);
+  assert.match(page, /This page documents my ongoing preparation through selected practice models, highlighting the challenges I encountered, how I approached them, and what I learned along the way\./);
+  assert.doesNotMatch(page, /Status:.*In Preparation|About This Collection/);
+  assert.match(page, /href="portfolio\.html#design-creative">← Back to Design and Creative Work/);
+  assert.doesNotMatch(page, /About This Collection/);
+  assert.match(page, /id="cswa-gallery-title">Practice Models/);
+  assert.match(detail, /data-cswa-model-detail="PP4\.27"/);
+  assert.doesNotMatch(detail, /class="page-hero reveal"/);
+  assert.match(detail, /breadcrumb/);
+  assert.doesNotMatch(detail, /Why Volume Verification Matters/);
+  assert.doesNotMatch(detail, /SOLIDWORKS Help — Mass Properties/);
+  assert.match(detail, /Back to Practice Models/);
+  assert.match(page, /https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems/);
   assert.match(page, /Why Volume Verification Matters/);
   assert.match(page, /SOLIDWORKS Help — Mass Properties/);
-  assert.match(page, /https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems/);
+  assert.doesNotMatch(page, /cswa-model-card/);
+  assert.equal((detail.match(/https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems\?level=4/g) || []).length, 1);
   assert.doesNotMatch(page, /data-new-item|data-new-project|new-badge/);
   assert.doesNotMatch(portfolio, /href="cswa\.html"[^>]*(?:data-new-item|data-new-project)/);
   assert.equal((page.match(/https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems/g) || []).length, 1);
-  assert.equal(pp427.whatILearned, "This was the first practice problem that presented a significant challenge for me and required much more time than I initially expected.\n\nAlthough the final model contains only four features, the main difficulty was understanding and reconstructing the curved geometry from the engineering drawing. Some dimensions required additional geometric calculations, while others were not immediately obvious from the drawing.\n\nI began by constructing the curved handle using reference lines, angles, arcs, and geometric relationships. Connecting the handle to the mounting bracket was particularly challenging because I needed to establish tangency and maintain the intended geometry.\n\nDuring this exercise, I gained practical experience with Tangent and Coincident relations, as well as Convert Entities, Offset Entities, Trim Entities, and construction geometry.\n\nI also encountered an important weakness in my modeling approach: under-defined sketches. At the time, I did not fully understand how unconstrained geometry could move or change unexpectedly when editing other dimensions and features.\n\nThis exercise helped me recognize the importance of fully defining sketches and establishing clear design intent rather than focusing only on achieving the correct final shape.\n\nDespite these challenges, my final model achieved a volume error of just 0.0078% compared with the reference value.");
+  assert.match(pp427.whatILearned, /^# Modeling Workflow/);
+  assert.match(pp427.whatILearned, /# Engineering Notes & Reflections/);
+  assert.equal((pp427.whatILearned.match(/^# /gm) || []).length, 2);
+  assert.match(pp427.whatILearned, /### Discovering Underdefined Sketches/);
+  assert.match(pp427.whatILearned, /\*\*both main sketches were still underdefined\*\*/);
+  assert.ok(pp427.whatILearned.indexOf("### Discovering Underdefined Sketches") > pp427.whatILearned.indexOf("# Engineering Notes & Reflections"));
+  assert.match(pp427.whatILearned, /\*\*Convert Entities\*\*/);
+  assert.match(pp427.whatILearned, /an accurate-looking model is not necessarily a well-constructed parametric model\.$/);
 });

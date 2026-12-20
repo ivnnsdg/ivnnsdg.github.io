@@ -99,7 +99,7 @@ test("Creative collection covers stay separate from gallery images", () => {
     assert.ok(fs.existsSync(path.join(root, galleryImage)), galleryImage);
     assert.ok(fs.existsSync(path.join(root, coverImage)), coverImage);
   }
-  assert.match(read("creative.html"), /data-slide-image src="assets\/images\/covers\/blender\/cover\.webp"/);
+  assert.match(read("portfolio.html"), /href="blender\.html"[\s\S]*?assets\/images\/covers\/blender\/cover\.webp/);
   assert.match(read("portfolio.html"), /src="assets\/images\/covers\/blender\/cover\.webp"/);
 });
 
@@ -140,11 +140,17 @@ test("every local link and anchor resolves", () => {
   }
 });
 
-test("project pages have breadcrumb and back link", () => {
-  for (const p of ["project-recycling.html", "project-truss.html", "project-dynamics.html", "research.html"]) {
+test("project pages have breadcrumb and standardized back link", () => {
+  const destinations = {
+    "project-recycling.html": ["portfolio.html#engineering-projects", "Back to Engineering Projects"],
+    "project-truss.html": ["portfolio.html#engineering-projects", "Back to Engineering Projects"],
+    "project-dynamics.html": ["portfolio.html#engineering-projects", "Back to Engineering Projects"],
+    "research.html": ["portfolio.html#research", "Back to Research"]
+  };
+  for (const [p, [href, label]] of Object.entries(destinations)) {
     const html = fs.readFileSync(path.join(root, p), "utf8");
     assert.match(html, /class="breadcrumb"/, p);
-    assert.match(html, /← Back to Portfolio/, p);
+    assert.ok(html.includes(`class="text-link back-navigation" href="${href}">${label}</a>`), p);
   }
 });
 
@@ -289,6 +295,7 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   assert.equal(pp427.referenceVolume, 185177);
   assert.equal(pp427.modeledVolume, 185191.48);
   assert.equal(pp427.skillsPracticed.length, 9);
+  assert.equal(pp427.highlights.length, 4);
   assert.equal(records.filter(CSWA.isModelReady).length, 1);
   assert.equal(pp427.detailPageUrl, "cswa-pp4-27.html");
   assert.match(pp427.galleryDescription, /parametric reconstruction/i);
@@ -306,7 +313,7 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   assert.match(page, /After completing the Engineering Graphics course at Shippensburg University and gaining practical SOLIDWORKS experience through my work in campus Media Services/);
   assert.match(page, /This page documents my ongoing preparation through selected practice models, highlighting the challenges I encountered, how I approached them, and what I learned along the way\./);
   assert.doesNotMatch(page, /Status:.*In Preparation|About This Collection/);
-  assert.match(page, /href="portfolio\.html#design-creative">← Back to Design and Creative Work/);
+  assert.match(page, /class="text-link back-navigation" href="portfolio\.html#design-creative">Back to Design and Visual Work/);
   assert.doesNotMatch(page, /About This Collection/);
   assert.match(page, /id="cswa-gallery-title">Practice Models/);
   assert.match(detail, /data-cswa-model-detail="PP4\.27"/);
@@ -314,7 +321,7 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   assert.match(detail, /breadcrumb/);
   assert.doesNotMatch(detail, /Why Volume Verification Matters/);
   assert.doesNotMatch(detail, /SOLIDWORKS Help — Mass Properties/);
-  assert.match(detail, /Back to Practice Models/);
+  assert.match(detail, /class="text-link back-navigation" href="cswa\.html">Back to CSWA Practice Problems/);
   assert.match(page, /https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems/);
   assert.match(page, /Why Volume Verification Matters/);
   assert.match(page, /SOLIDWORKS Help — Mass Properties/);

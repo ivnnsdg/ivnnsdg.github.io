@@ -54,7 +54,7 @@
       id: "digital-art-gallery",
       projectId: "digital-art",
       title: "Digital Art & Illustrations",
-      category: "Creative Work · Gallery",
+      category: "Design & Visual Work · Gallery",
       subtitle: "Drawings and Blender renders",
       coverImage: "assets/images/covers/blender/cover.webp",
       coverAlt: "Blender render from the digital art gallery",

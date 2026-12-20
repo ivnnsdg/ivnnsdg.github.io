@@ -135,6 +135,33 @@
       wrapper.append(details);
     });
 
+    if (Array.isArray(model.highlights) && model.highlights.length) {
+      const section = sections.find((sectionText) => sectionText.startsWith("# Engineering Notes & Reflections"));
+      const existing = [...wrapper.querySelectorAll("details")].find((details) => details.querySelector("summary")?.textContent === "Engineering Notes & Reflections");
+      if (existing && section) {
+        existing.querySelector("summary").textContent = "Modeling Highlights";
+        const content = existing.querySelector(".cswa-learning-content");
+        content.textContent = "";
+        const list = document.createElement("ul");
+        list.className = "cswa-learning-highlights";
+        model.highlights.forEach((highlight) => {
+          const item = document.createElement("li");
+          const parts = highlight.split(/(\*\*.+?\*\*)/g);
+          parts.forEach((part) => {
+            if (part.startsWith("**") && part.endsWith("**")) {
+              const strong = document.createElement("strong");
+              strong.textContent = part.slice(2, -2);
+              item.append(strong);
+            } else {
+              item.append(document.createTextNode(part));
+            }
+          });
+          list.append(item);
+        });
+        content.append(list);
+      }
+    }
+
     return wrapper;
   }
 

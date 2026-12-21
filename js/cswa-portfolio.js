@@ -100,6 +100,31 @@
         return;
       }
 
+      const lines = block.split("\n");
+      const isOrderedList = lines.every((line) => /^\d+\.\s+/.test(line));
+      const isUnorderedList = lines.every((line) => /^-\s+/.test(line));
+      if (isOrderedList || isUnorderedList) {
+        const list = document.createElement(isOrderedList ? "ol" : "ul");
+        list.className = "cswa-learning-list";
+        lines.forEach((line) => {
+          const item = document.createElement("li");
+          const text = line.replace(isOrderedList ? /^\d+\.\s+/ : /^-\s+/, "");
+          const parts = text.split(/(\*\*.+?\*\*)/g);
+          parts.forEach((part) => {
+            if (part.startsWith("**") && part.endsWith("**")) {
+              const strong = document.createElement("strong");
+              strong.textContent = part.slice(2, -2);
+              item.append(strong);
+            } else {
+              item.append(document.createTextNode(part));
+            }
+          });
+          list.append(item);
+        });
+        container.append(list);
+        return;
+      }
+
       const paragraph = document.createElement("p");
       const parts = block.split(/(\*\*.+?\*\*)/g);
       parts.forEach((part) => {
@@ -616,7 +641,7 @@
     container.append(createMoreCard());
   }
 
-  function renderModelDetail(container, model) {
+  function renderModelDetail(container, model, modelIndex = 0) {
     container.textContent = "";
     if (!model) {
       const message = document.createElement("p");
@@ -626,7 +651,7 @@
       return;
     }
     const openLightbox = initializeLightbox();
-    container.append(createModelCard(model, openLightbox));
+    container.append(createModelCard(model, openLightbox, modelIndex));
   }
 
   function renderGallery(container, models) {
@@ -714,7 +739,8 @@
     try {
       const id = container.dataset.cswaModelDetail;
       const models = await loadModels(dataUrl);
-      renderModelDetail(container, models.find((model) => model.id === id));
+      const modelIndex = models.findIndex((model) => model.id === id);
+      renderModelDetail(container, models[modelIndex], modelIndex < 0 ? 0 : modelIndex);
     } catch (error) {
       container.textContent = "";
       const message = document.createElement("p");

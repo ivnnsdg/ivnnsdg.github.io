@@ -19,14 +19,26 @@ test("project badge follows its items", () => {
   assert.equal(C.isProjectNew("p", new Date("2026-11-01T00:00:00Z"), list), false);
   assert.equal(C.isProjectNew("other", new Date("2026-10-25T00:00:00Z"), list), false);
 });
-test("registry activates the Creative Work NEW badge for seven days", () => {
-  assert.deepEqual(C.items.map((i) => i.id), ["recycling-build-video", "digital-art-gallery", "popsicle-stick-truss-bridge", "vehicle-suspension-modeling"]);
+test("registry activates the visual work NEW badge for seven days", () => {
+  assert.deepEqual(C.items.map((i) => i.id), ["cswa-practice-model-pp427", "recycling-build-video", "digital-art-gallery", "popsicle-stick-truss-bridge", "vehicle-suspension-modeling"]);
   const gallery = C.items.find((i) => i.id === "digital-art-gallery");
+  assert.equal(gallery.title, "Blender Animation Studies");
+  assert.equal(gallery.url, "blender.html#animation");
+  assert.equal(gallery.subtitle, "Orbital Core added · City Pulse updated");
   assert.equal(gallery.publishedAt, "2026-12-19T13:12:44-05:00");
   const publishedAt = new Date("2026-12-19T18:12:44Z");
   assert.equal(C.isItemNew(gallery.id, publishedAt), true);
   assert.ok(C.selectFeed(publishedAt).some((item) => item.id === gallery.id));
   assert.equal(C.isNew(gallery, new Date(Date.parse(gallery.publishedAt) + C.NEW_WINDOW_MS)), false);
+});
+
+test("CSWA practice model is current on the Home feed and expires automatically", () => {
+  const item = C.items.find((entry) => entry.id === "cswa-practice-model-pp427");
+  assert.equal(item.title, "SOLIDWORKS | CSWA Practice Problems");
+  assert.equal(item.url, "cswa.html");
+  const published = new Date(item.publishedAt);
+  assert.equal(C.isNew(item, published), true);
+  assert.equal(C.isNew(item, new Date(published.getTime() + C.NEW_WINDOW_MS)), false);
 });
 
 test("engineering reports are published on November 4 with seven-day NEW badges", () => {
@@ -185,7 +197,7 @@ test("engineering report pages embed and link to their matching original PDFs", 
       assert.equal((html.match(/Term%20Project%20Report_dynamics_2026_spring_public\.pdf\?v=signed-20261105/g) || []).length, 4);
     }
     assert.match(html, /<object data="assets\/documents\/Term%20Project%20Report_/);
-    assert.match(html, /Open Full Report/);
+    assert.match(html, /Open PDF in New Tab/);
     assert.match(html, /Download PDF/);
     assert.doesNotMatch(html, /Coming Soon|placeholder for|Summarize the project/);
     assert.ok(fs.readFileSync(path.join(root, diskPdf)).subarray(0, 5).toString() === "%PDF-", diskPdf);
@@ -296,7 +308,17 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   assert.equal(pp427.modeledVolume, 185191.48);
   assert.equal(pp427.skillsPracticed.length, 9);
   assert.equal(pp427.highlights.length, 4);
-  assert.equal(records.filter(CSWA.isModelReady).length, 1);
+  const pp56 = records.find((record) => record.id === "PP5.6");
+  assert.equal(pp56.problemNumber, "PP5.6");
+  assert.equal(pp56.detailPageUrl, "cswa-pp5-6.html");
+  assert.equal(pp56.images.length, 7);
+  assert.equal(CSWA.isModelReady(pp56), true);
+  assert.equal(pp56.title, "Reference Geometry");
+  assert.equal(pp56.referenceVolume, 2344);
+  assert.equal(pp56.modeledVolume, 2343.46);
+  assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(pp56.referenceVolume, pp56.modeledVolume)), "0.0230%");
+  for (const image of pp56.images) assert.ok(fs.existsSync(path.join(root, image.src)), image.src);
+  assert.equal(records.filter(CSWA.isModelReady).length, 2);
   assert.equal(pp427.detailPageUrl, "cswa-pp4-27.html");
   assert.match(pp427.galleryDescription, /parametric reconstruction/i);
   assert.match(portfolio, /id="cad-prototyping"[\s\S]*?href="cswa\.html"/);
@@ -324,7 +346,8 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   assert.match(detail, /class="text-link back-navigation" href="cswa\.html">Back to CSWA Practice Problems/);
   assert.match(page, /https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems/);
   assert.match(page, /Why Volume Verification Matters/);
-  assert.match(page, /SOLIDWORKS Help — Mass Properties/);
+  assert.match(page, /SOLIDWORKS Documentation — Compare Geometry Report/);
+  assert.doesNotMatch(page, /SOLIDWORKS Help — Mass Properties/);
   assert.doesNotMatch(page, /cswa-model-card/);
   assert.equal((detail.match(/https:\/\/www\.solidworks\.com\/solution\/education\/practice-problems\?level=4/g) || []).length, 1);
   assert.doesNotMatch(page, /data-new-item|data-new-project|new-badge/);

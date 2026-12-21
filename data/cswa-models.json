@@ -51,14 +51,50 @@
     ]
   },
   {
-    "id": "practice-model-02",
-    "problemNumber": "",
-    "images": [],
+    "id": "PP5.6",
+    "problemNumber": "PP5.6",
+    "title": "Reference Geometry",
+    "galleryDescription": "Reference-axis and reference-plane modeling exercise with revolved, boss, and cut features.",
+    "detailPageUrl": "cswa-pp5-6.html",
+    "difficulty": "Hard — Level 5",
+    "software": "SOLIDWORKS",
+    "certificationPractice": "CSWA",
+    "modelingFeatures": "6 sketches · 1 reference axis · 2 reference planes · 1 Revolved Boss/Base · 2 Boss-Extrudes · 3 Cut-Extrudes",
+    "images": [
+      {
+        "src": "assets/images/cswa/models/PP5.6/Isometric.png",
+        "caption": "Isometric View — completed PP5.6 model and Feature Tree"
+      },
+      {
+        "src": "assets/images/cswa/models/PP5.6/sketch1.png",
+        "caption": "Sketch 1 — Revolved Ring"
+      },
+      {
+        "src": "assets/images/cswa/models/PP5.6/sketch2.png",
+        "caption": "Sketch 2 — Vertical Support"
+      },
+      {
+        "src": "assets/images/cswa/models/PP5.6/sketch3.png",
+        "caption": "Sketch 3 — Side Mounting Boss"
+      },
+      {
+        "src": "assets/images/cswa/models/PP5.6/sketch4.png",
+        "caption": "Sketch 4 — Rectangular / Ø8 mm Cut"
+      },
+      {
+        "src": "assets/images/cswa/models/PP5.6/sketch5.png",
+        "caption": "Sketch 5 — Ø6 mm Circular Recess"
+      },
+      {
+        "src": "assets/images/cswa/models/PP5.6/sketch6.png",
+        "caption": "Sketch 6 — Ø3 mm Through Opening"
+      }
+    ],
     "referenceDrawingPath": null,
-    "referenceVolume": null,
-    "modeledVolume": null,
+    "referenceVolume": 2344,
+    "modeledVolume": 2343.46,
     "volumeUnit": "mm³",
-    "whatILearned": ""
+    "whatILearned": "# Modeling Workflow\n\n### Sketch 1 — Revolved Ring\n\nI began by creating a **reference axis at the intersection of the Top and Right Planes**, providing a convenient axis of revolution without adding construction geometry to the sketch itself.\n\nFor the ring profile, I used a **Straight Slot** with a width of 1.50 mm and an overall length of 12 mm, positioned 10 mm from the axis. Revolving this rounded profile produced the hollow cylindrical ring with its smoothly curved edges, eliminating the need for separate fillet features.\n\n### Sketch 2 — Vertical Support\n\nI created the first **Reference Plane**, offset 25 mm downward from the Top Plane, and sketched a Ø12 mm circle. Using **Boss-Extrude with the Up to Next end condition**, I extended the support until it met the upper ring, allowing the extrusion to terminate at its curved surface rather than relying on a manually specified depth.\n\n### Sketch 3 — Side Mounting Boss\n\nFor the smaller cylindrical feature, I created a second **Reference Plane**, offset 8 mm from the Front Plane. On this plane, I sketched a Ø9 mm circle with its center positioned 19 mm from the origin. I again used **Boss-Extrude with Up to Next**, creating the side boss and joining it to the existing support geometry.\n\n### Sketches 4–6 — Final Cuts\n\nThe remaining features were completed with three Cut-Extrude operations:\n\n1. **Sketch 4:** A Ø8 mm opening with a 3 mm flat section along its upper boundary.\n2. **Sketch 5:** A Ø6 mm circular recess in the side boss, cut to a depth of 2 mm.\n3. **Sketch 6:** A Ø3 mm concentric opening cut through the remaining material.\n\nAll six sketches were intentionally constrained using dimensions and geometric relations, resulting in **fully defined sketches throughout the model**.\n\n---\n\n# Engineering Notes & Reflections\n\n### Modeling Highlights\n\n- **Recognizing the rounded ring profile.** One of the first challenges was interpreting the curved edges of the upper hollow cylinder, since the drawing did not explicitly specify a fillet radius. The distinctive V-shaped intersection between the ring and vertical support suggested a rounded cross-section. I realized that revolving a Straight Slot would reproduce this geometry directly, without requiring separate fillets.\n- **Learning to work with reference geometry.** This exercise gave me much more practical experience using **Reference Axes and Reference Planes**. Instead of constructing every feature directly from the default planes, I learned how to position new sketches using intentional offsets and reference geometry.\n- **Using Up to Next instead of fixed extrusion depths.** Both support features were created using the **Up to Next** end condition. This allowed their extrusions to terminate at the existing curved geometry, simplifying the construction and reducing the need to calculate exact extrusion depths.\n- **Fully defining the sketches.** Unlike some of my earlier practice models, I made a deliberate effort to ensure that **all six sketches were Fully Defined**, using dimensions and geometric relations rather than relying on fixed geometry.\n- **Improving my modeling intuition.** Although this exercise was classified as **Hard (Level 5)**, I found the modeling strategy easier to recognize than in some previous problems. I spent approximately 10 minutes studying the drawing and deciding how to approach it. This was an encouraging sign that I was becoming more comfortable interpreting engineering drawings and selecting appropriate modeling features."
   },
   {
     "id": "practice-model-03",

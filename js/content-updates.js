@@ -36,6 +36,21 @@
 
   const items = [
     {
+      id: "cswa-practice-model-pp427",
+      projectId: "cswa-practice-portfolio",
+      title: "SOLIDWORKS | CSWA Practice Problems",
+      category: "CAD · Design & Visual Work",
+      subtitle: "Practice Problem 5.6 · Reference Geometry",
+      coverImage: "assets/images/cswa/models/PP5.6/Isometric.png",
+      coverAlt: "SOLIDWORKS model of the PP5.6 reference geometry practice problem",
+      tone: "research",
+      url: "cswa.html",
+      updateType: "gallery",
+      status: "published",
+      publishedAt: "2026-12-20T13:19:00-05:00",
+      updatedAt: null
+    },
+    {
       id: "recycling-build-video",
       projectId: "plastic-filament-recycling",
       title: "Plastic-to-Filament Recycling System",
@@ -53,13 +68,13 @@
     {
       id: "digital-art-gallery",
       projectId: "digital-art",
-      title: "Digital Art & Illustrations",
-      category: "Design & Visual Work · Gallery",
-      subtitle: "Drawings and Blender renders",
+      title: "Blender Animation Studies",
+      category: "Design & Visual Work · Animation",
+      subtitle: "Orbital Core added · City Pulse updated",
       coverImage: "assets/images/covers/blender/cover.webp",
-      coverAlt: "Blender render from the digital art gallery",
+      coverAlt: "Blender animation collection cover",
       tone: "creative",
-      url: "portfolio.html#digital-art",
+      url: "blender.html#animation",
       updateType: "gallery",
       status: "published",
       publishedAt: "2026-12-19T13:12:44-05:00",

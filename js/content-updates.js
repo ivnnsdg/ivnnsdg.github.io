@@ -40,14 +40,14 @@
       projectId: "cswa-practice-portfolio",
       title: "SOLIDWORKS | CSWA Practice Problems",
       category: "CAD · Design & Visual Work",
-      subtitle: "Practice Problem 5.6 · Reference Geometry",
-      coverImage: "assets/images/cswa/models/PP5.6/Isometric.png",
-      coverAlt: "SOLIDWORKS model of the PP5.6 reference geometry practice problem",
+      subtitle: "Added Dec 20–22 · PP4.27, PP5.6, PP6.12",
+      coverImage: "assets/images/covers/cswa/cover.png",
+      coverAlt: "SOLIDWORKS CSWA practice portfolio cover",
       tone: "research",
       url: "cswa.html",
       updateType: "gallery",
       status: "published",
-      publishedAt: "2026-12-20T13:19:00-05:00",
+      publishedAt: "2026-12-22T06:08:00-05:00",
       updatedAt: null
     },
     {

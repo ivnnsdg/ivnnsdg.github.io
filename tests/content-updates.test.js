@@ -35,6 +35,8 @@ test("registry activates the visual work NEW badge for seven days", () => {
 test("CSWA practice model is current on the Home feed and expires automatically", () => {
   const item = C.items.find((entry) => entry.id === "cswa-practice-model-pp427");
   assert.equal(item.title, "SOLIDWORKS | CSWA Practice Problems");
+  assert.equal(item.subtitle, "Added Dec 20–22 · PP4.27, PP5.6, PP6.12");
+  assert.equal(item.coverImage, "assets/images/covers/cswa/cover.png");
   assert.equal(item.url, "cswa.html");
   const published = new Date(item.publishedAt);
   assert.equal(C.isNew(item, published), true);
@@ -314,17 +316,26 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   assert.equal(pp56.images.length, 7);
   assert.equal(CSWA.isModelReady(pp56), true);
   assert.equal(pp56.title, "Reference Geometry");
+  const pp612 = records.find((record) => record.id === "PP6.12");
+  assert.equal(pp612.problemNumber, "PP6.12");
+  assert.equal(pp612.detailPageUrl, "cswa-pp6-12.html");
+  assert.equal(pp612.images.length, 6);
+  assert.equal(pp612.referenceVolume, 4630);
+  assert.equal(pp612.modeledVolume, 4630.2);
+  assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(pp612.referenceVolume, pp612.modeledVolume)), "0.0043%");
+  assert.equal(CSWA.isModelReady(pp612), true);
+  for (const image of pp612.images) assert.ok(fs.existsSync(path.join(root, image.src)), image.src);
   assert.equal(pp56.referenceVolume, 2344);
   assert.equal(pp56.modeledVolume, 2343.46);
   assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(pp56.referenceVolume, pp56.modeledVolume)), "0.0230%");
   for (const image of pp56.images) assert.ok(fs.existsSync(path.join(root, image.src)), image.src);
-  assert.equal(records.filter(CSWA.isModelReady).length, 2);
+  assert.equal(records.filter(CSWA.isModelReady).length, 3);
   assert.equal(pp427.detailPageUrl, "cswa-pp4-27.html");
   assert.match(pp427.galleryDescription, /parametric reconstruction/i);
   assert.match(portfolio, /id="cad-prototyping"[\s\S]*?href="cswa\.html"/);
   assert.match(portfolio, /work-card is-wide is-cswa-preview" href="cswa\.html"/);
   assert.match(portfolio, /Certification in Preparation/);
-  assert.match(portfolio, /assets\/images\/cswa\/models\/PP4\.27\/isometric\.png/);
+  assert.match(portfolio, /assets\/images\/covers\/cswa\/cover\.png/);
   assert.match(portfolio, /css\/style\.css\?v=\d+/);
   assert.match(page, /css\/style\.css\?v=\d+/);
   assert.match(page, /js\/cswa-portfolio\.js\?v=\d+" defer/);

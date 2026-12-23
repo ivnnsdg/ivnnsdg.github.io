@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Read the Suspension System Modeling dynamics engineering report.">
   <title>Suspension System Modeling</title>
-  <link rel="stylesheet" href="css/style.css?v=20261104">
+  <link rel="stylesheet" href="css/style.css?v=202612222350">
   <script src="js/main.js" defer></script>
   <script src="js/content-updates.js?v=202611060755" defer></script>
 </head>
@@ -24,9 +24,20 @@
     <header class="page-hero reveal">
       <p class="eyebrow page-hero__eyebrow">Dynamics <span aria-hidden="true">·</span> Modeling &amp; Simulation</p>
       <h1 class="page-hero__title">Suspension System Modeling</h1>
-      <p class="page-hero__subtitle">This project was completed as part of a Dynamics course at Shippensburg University. The objective was to develop a mathematical model of a vehicle suspension system and investigate its response to different road conditions. Using a one-degree-of-freedom mass-spring-damper model, I derived the governing equation of motion and independently solved it analytically by hand. I then plotted the analytical solution in Desmos and validated it against MATLAB numerical results, confirming matching responses under identical parameters.</p>
-      <p class="page-hero__subtitle">Beyond the mathematical analysis, I developed MATLAB animations to visualize the motion of the suspended mass relative to a sinusoidal road profile over multiple oscillation cycles. I also used Simulink to investigate the system's response to isolated road disturbances, such as potholes. By systematically varying spring stiffness and damping coefficients, I explored patterns in oscillation amplitude, persistence, and settling behavior to better understand how these parameters influence suspension performance.</p>
+      <p class="page-hero__subtitle">Developed for my <strong>Dynamics course at Shippensburg University</strong>, this project explores the response of a vehicle suspension using a one-degree-of-freedom mass-spring-damper model. What began as an analytical assignment expanded into an independent exploration of <strong>MATLAB and Simulink</strong>, combining mathematical solutions, numerical verification, and animated simulations to investigate how spring stiffness, damping, and road conditions influence suspension behavior.</p>
     </header>
+
+    <section class="project-introduction reveal" aria-labelledby="project-introduction-title">
+      <h2 class="section-heading" id="project-introduction-title">Project Introduction</h2>
+      <div class="project-introduction-copy">
+        <p>As the semester was approaching its end, I still wanted to turn our Dynamics assignment into something more substantial. The original task was relatively simple: derive the governing equation of motion for a <strong>one-degree-of-freedom mass-spring-damper system</strong>. However, I have a tendency to worry that I am not doing enough, which often leads me to take projects much further than initially required. This turned out to be one of those cases.</p>
+        <p>I started by searching YouTube for university lectures on mathematical modeling and simulation, particularly courses taught in Russian and Ukrainian. I found several that covered mass-spring-damper systems, often introducing them as one of the simplest examples of dynamic system modeling. That caught my attention. <strong>If this was only the starting point, I wanted to see how much further I could take it.</strong> Through those lectures, I also began to understand how mathematical simulation extends into robotics, manufacturing, and many other engineering applications.</p>
+        <p>I had already worked with MATLAB in my previous Modeling and Simulation course, but my experience was mostly limited to mathematical calculations, plotting, and relatively simple dynamic problems. I knew the software was capable of much more, but I had never really explored those possibilities. For this project, I first derived the equation of motion analytically, then compared the solution with numerical results in MATLAB. From there, I developed an animation of a suspended mass moving over a sinusoidal road profile. I was particularly interested in observing <strong>how the initial transient response gradually gives way to steady-state oscillations</strong>, where the motion is driven primarily by the repeating road profile.</p>
+        <p>Simulink was another new experience. Although the university lectures helped me understand its basic principles, none of the examples demonstrated exactly what I wanted to create. I had to experiment with different blocks, read their documentation, understand their functions, and gradually assemble a simulation capable of representing an isolated road disturbance, such as a pothole. I then explored how changing <strong>spring stiffness and damping</strong> affected the resulting motion.</p>
+        <p>At the same time, I was taking Differential Equations, so many concepts I was studying in mathematics were beginning to connect with actual physical systems. Natural frequency, damping, displacement, velocity, and acceleration were no longer just variables and terms in equations. <strong>I could change a parameter, run a simulation, and actually see how the system responded.</strong></p>
+        <p>Perhaps the most valuable part of this project was realizing that mathematical modeling is not limited to solving textbook problems. With appropriate assumptions, even relatively simple equations can help describe, predict, and visualize the behavior of real mechanical systems. It made me much more interested in simulation as an engineering tool, and I would genuinely like to explore this field further.</p>
+      </div>
+    </section>
 
     <section class="project-report" aria-labelledby="project-report-title">
       <h2 class="section-heading" id="project-report-title">Project Report</h2>

@@ -629,12 +629,15 @@ body { line-height: 1.55; }
 /* ===== Coming Soon page ===== */
 /* New-content badge, video section, upcoming cards */
 .project-card, .case-index-item, .build-video { position: relative; }
+.project-recycling-page .page-hero__title { font-size: clamp(36px, 3.3vw, 44px); }
+.project-recycling-page .page-hero__subtitle { color: var(--muted); font: 17px/1.6 var(--sans); }
 .project-introduction { max-width: 900px; margin: 0 auto var(--space-section); }
-.project-introduction-copy { color: var(--muted); font-size: 16px; line-height: 1.65; }
+.project-introduction h2 { font-size: clamp(28px, 2.5vw, 32px); }
+.project-introduction-copy { color: var(--muted); font: 17px/1.6 var(--sans); }
 .project-introduction-copy p { margin: 0 0 1em; }
 .project-introduction-copy p:last-child { margin-bottom: 0; }
 .project-introduction-copy a { color: var(--navy); text-decoration-color: var(--ochre); text-underline-offset: 3px; }
-.project-introduction-copy strong { color: var(--ink); }
+.project-introduction-copy strong { color: var(--navy-deep); }
 .new-badge { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 2px 9px; border-radius: 999px; background: #d32f2f; color: #fff; font: 700 10px/1.6 var(--sans); letter-spacing: 1px; pointer-events: none; }
 .case-index-item .new-badge { top: 50%; right: 44px; transform: translateY(-50%); }
 .build-video { max-width: 900px; margin: 0 auto var(--space-section); }

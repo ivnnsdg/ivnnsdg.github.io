@@ -489,6 +489,12 @@
       });
     };
 
+    image.addEventListener("load", () => {
+      if (image.naturalWidth && image.naturalHeight) {
+        stage.style.aspectRatio = `${image.naturalWidth} / ${image.naturalHeight}`;
+      }
+    });
+
     images.forEach((imageData, index) => {
       const thumbnail = document.createElement("button");
       thumbnail.type = "button";

@@ -35,8 +35,8 @@ test("registry activates the visual work NEW badge for seven days", () => {
 test("CSWA practice model is current on the Home feed and expires automatically", () => {
   const item = C.items.find((entry) => entry.id === "cswa-practice-model-pp427");
   assert.equal(item.title, "SOLIDWORKS | CSWA Practice Problems");
-  assert.equal(item.subtitle, "Added Dec 20–22 · PP4.27, PP5.6, PP6.12");
-  assert.equal(item.coverImage, "assets/images/covers/cswa/cover.png");
+  assert.equal(item.subtitle, "Added Dec 20–22 · PP4.27, PP5.6, PP6.12, PP8.2");
+  assert.equal(item.coverImage, "assets/images/cswa/models/PP8.2/isometric and the mass properties.png");
   assert.equal(item.url, "cswa.html");
   const published = new Date(item.publishedAt);
   assert.equal(C.isNew(item, published), true);
@@ -325,11 +325,21 @@ test("CSWA page is linked, attributed, data-driven, and not marked NEW", () => {
   assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(pp612.referenceVolume, pp612.modeledVolume)), "0.0043%");
   assert.equal(CSWA.isModelReady(pp612), true);
   for (const image of pp612.images) assert.ok(fs.existsSync(path.join(root, image.src)), image.src);
+  const pp82 = records.find((record) => record.id === "PP8.2");
+  assert.equal(pp82.problemNumber, "PP8.2");
+  assert.equal(pp82.difficulty, "Medium — Level 8");
+  assert.equal(pp82.detailPageUrl, "cswa-pp8-2.html");
+  assert.equal(pp82.images.length, 3);
+  assert.equal(pp82.referenceVolume, 288);
+  assert.equal(pp82.modeledVolume, 288.43);
+  assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(pp82.referenceVolume, pp82.modeledVolume)), "0.1493%");
+  assert.equal(CSWA.isModelReady(pp82), true);
+  for (const image of pp82.images) assert.ok(fs.existsSync(path.join(root, image.src)), image.src);
   assert.equal(pp56.referenceVolume, 2344);
   assert.equal(pp56.modeledVolume, 2343.46);
   assert.equal(CSWA.formatRelativeError(CSWA.calculateRelativeError(pp56.referenceVolume, pp56.modeledVolume)), "0.0230%");
   for (const image of pp56.images) assert.ok(fs.existsSync(path.join(root, image.src)), image.src);
-  assert.equal(records.filter(CSWA.isModelReady).length, 3);
+  assert.equal(records.filter(CSWA.isModelReady).length, 4);
   assert.equal(pp427.detailPageUrl, "cswa-pp4-27.html");
   assert.match(pp427.galleryDescription, /parametric reconstruction/i);
   assert.match(portfolio, /id="cad-prototyping"[\s\S]*?href="cswa\.html"/);

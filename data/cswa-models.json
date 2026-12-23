@@ -140,13 +140,34 @@
   },
   {
     "id": "practice-model-04",
-    "problemNumber": "",
-    "images": [],
+    "id": "PP8.2",
+    "problemNumber": "PP8.2",
+    "title": "Swept Boss/Base",
+    "galleryDescription": "Swept profile exercise focused on construction geometry, editable sketches, and a continuous sweep path.",
+    "detailPageUrl": "cswa-pp8-2.html",
+    "difficulty": "Medium — Level 8",
+    "software": "SOLIDWORKS",
+    "certificationPractice": "CSWA",
+    "modelingFeatures": "2 fully defined sketches · 1 Swept Boss/Base feature",
+    "images": [
+      {
+        "src": "assets/images/cswa/models/PP8.2/isometric and the mass properties.png",
+        "caption": "Isometric View — completed PP8.2 model and mass properties"
+      },
+      {
+        "src": "assets/images/cswa/models/PP8.2/sketch 1.png",
+        "caption": "Sketch 1 — Sweep Path"
+      },
+      {
+        "src": "assets/images/cswa/models/PP8.2/sketch 2.png",
+        "caption": "Sketch 2 — Sweep Profile"
+      }
+    ],
     "referenceDrawingPath": null,
-    "referenceVolume": null,
-    "modeledVolume": null,
+    "referenceVolume": 288,
+    "modeledVolume": 288.43,
     "volumeUnit": "mm³",
-    "whatILearned": ""
+    "whatILearned": "# Modeling Workflow\n\n### Sketch 1 — Constructing the Sweep Path\n\nI began with **Sketch 1 on the Front Plane**, which would serve as the path for the Swept Boss/Base feature.\n\nRather than drawing the final contour immediately, I first constructed a geometric framework using **construction circles, centerlines, tangent relations, and the dimensions provided in the engineering drawing**.\n\nI started with the upper and lower circular references, establishing their radii and the specified 26 mm vertical dimension. I then added smaller construction circles around the lower section, positioned the inclined sides using the 13° and 14° angular dimensions, and introduced additional horizontal and vertical reference lines to control the relationships between the curves.\n\nA particularly important element was the **vertical centerline**, which helped establish the reference geometry and maintain the intended alignment of the profile.\n\nOnce the construction geometry was properly constrained, I built the actual sweep path around it. Instead of positioning the final curves manually, I applied **Tangent, Coincident, and other geometric relations** to connect them to the reference geometry.\n\nThis approach allowed me to control the final path by changing the original dimensions while preserving the relationships between its different sections.\n\n### Sketch 2 — Constructing the Sweep Profile\n\nI created **Sketch 2 on the Right Plane**, using the same construction-first approach.\n\nThe profile was built around reference circles and tangent lines, including the **R2 and R1 circular geometry**, the specified **5 mm overall span**, and the **0.5 mm section thickness**.\n\nI paid particular attention to symmetry. Rather than defining the left and right sides independently, I connected their geometry through shared construction references and geometric relations. This way, changing a controlling radius or dimension could update the corresponding geometry on the opposite side without requiring separate adjustments.\n\nI also introduced a central construction line to establish the profile's midpoint and connect its upper reference point to the corresponding location on **Sketch 1**.\n\nAs with the first sketch, I constructed the final closed contour only after establishing the underlying reference geometry, using tangent and coincident relations to maintain the intended shape.\n\n### Swept Boss/Base — Creating the Final Model\n\nWith both sketches complete, I used **Swept Boss/Base** for the first time, selecting Sketch 2 as the profile and Sketch 1 as the sweep path.\n\nThis feature creates a solid by carrying a cross-sectional profile along a defined path. Unlike a conventional Boss-Extrude, it allows the resulting geometry to follow changes in direction and curvature.\n\nI rebuilt and adjusted both sketches several times before achieving a satisfactory result. One important discovery was that **the sweep path must be continuous and geometrically valid**. Disconnected or incorrectly joined sketch entities can prevent the feature from generating the intended solid.\n\nAfter resolving these issues, I completed the model with **both sketches Fully Defined**, without relying on the Fix relation.\n\n---\n\n# Modeling Highlights\n\n- **My first experience with Swept Boss/Base.** This was the first time I had ever used a Sweep feature in SOLIDWORKS. Beyond learning which sketches to select, I began to understand the relationship between a **sweep path and its cross-sectional profile**, and why continuity and geometric constraints are so important for a successful result.\n- **Building construction geometry before the final sketch.** One of my biggest improvements was developing a more systematic approach to sketching. I first established a fully constrained framework of construction circles, lines, and geometric relationships, then created the final contours around it. This made the geometry easier to understand, control, and modify.\n- **Fully Defined does not mean unchangeable.** I wanted both sketches to be fully defined without simply locking their entities in place. By relying on **Smart Dimensions, Tangent, Coincident, Midpoint, and other geometric relations**, I could change controlling dimensions while allowing the connected geometry to update accordingly. This was especially valuable for maintaining symmetry and consistent profile thickness.\n- **Learning through repeated reconstruction.** I rebuilt both sketches multiple times, correcting relationships and experimenting with different approaches until the geometry behaved as intended. As I worked, I became noticeably more comfortable choosing the appropriate relations instead of relying on visual alignment or adding unnecessary dimensions.\n- **Developing better parametric modeling habits.** Although learning Swept Boss/Base was the original purpose of the exercise, I believe the most valuable experience came from constructing **fully defined, editable sketches**. The model reinforced an important distinction: producing the correct final shape is only part of the task; understanding how that shape responds to dimensional changes is just as important."
   },
   {
     "id": "practice-model-05",

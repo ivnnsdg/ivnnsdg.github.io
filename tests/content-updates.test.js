@@ -91,7 +91,9 @@ test("Blender animation gallery uses current videos and credits the tutorial cre
   assert.match(firstItem, /Orbital%20Core\.mp4/);
   assert.match(animation, /City%20Pulse%20\(2\)\.mp4/);
   assert.doesNotMatch(animation, /City%20Pulse\.mp4/);
-  assert.match(animation, /Blender animation studies based on tutorials by <a href="https:\/\/www\.youtube\.com\/@TheDucky3D"[^>]*>Ducky 3D<\/a>\. Modeling, animation, and rendering completed by me\./);
+  assert.match(animation, /inspired by tutorials from <a href="https:\/\/www\.youtube\.com\/@TheDucky3D"[^>]*>Ducky 3D<\/a>/);
+  assert.match(animation, /modeling, animation, customization, and rendering were completed by me/);
+  assert.match(animation, /understanding how the techniques work and learning to apply them creatively on my own/);
   assert.match(animation, /<video[^>]+autoplay muted loop playsinline/);
   for (const asset of ["Orbital Core.mp4", "City Pulse (2).mp4"]) {
     assert.ok(fs.existsSync(path.join(root, "assets", "videos", "creative", "blender", "animations", asset)), asset);

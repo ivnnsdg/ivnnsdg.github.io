@@ -1,4 +1,27 @@
 (() => {
+  const footer = document.querySelector(".portfolio-footer");
+  if (footer) {
+    const year = footer.querySelector("[data-current-year]");
+    if (year) year.textContent = String(new Date().getFullYear());
+    const backToTop = footer.querySelector("[data-back-to-top]");
+    const updateBackToTop = () => {
+      if (!backToTop) return;
+      backToTop.hidden = document.documentElement.scrollHeight <= window.innerHeight * 2.5;
+    };
+    updateBackToTop();
+    window.addEventListener("resize", updateBackToTop);
+    document.addEventListener("toggle", updateBackToTop, true);
+    window.addEventListener("load", updateBackToTop);
+    footer.querySelectorAll("a[href^='#']").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
   const dropdown = document.querySelector(".nav-dropdown");
   const subToggle = dropdown && dropdown.querySelector(".submenu-toggle");
   if (dropdown && subToggle) {
